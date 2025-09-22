@@ -1,5 +1,5 @@
 /// Représente un morceau de musique avec une note et un titre.
-#[derive(Clone, Debug)]
+#[derive(Clone,Debug)]
 pub struct Song {
     rank: u32,
     title: String,
