@@ -29,11 +29,36 @@ pub enum Token {
 /// assert_eq!(r, Ok(7));
 /// ```
 pub fn compute(input: &[Token]) -> Result<i32, ComputeError> {
-    panic!("Not implemented!");
+    let mut pile: Vec<i32> = Vec::new();
+    for token in input {
+        match token {
+            Token::Number(n) => pile.push(*n),
+            Token::Op(op) => {
+                if pile.len() < 2 {
+                    return Err(ComputeError::EmptyStack);
+                } else {
+                    let b = pile.pop().unwrap();
+                    let a = pile.pop().unwrap();
+                    match op {
+                        Operator::Plus => pile.push(a+b),
+                        Operator::Minus => pile.push(a-b),
+                        Operator::Times => pile.push(a*b),
+                        Operator::Divide => {
+                            if b == 0 {
+                                return Err(ComputeError::DivisionByZero);
+                            } else {
+                                pile.push(a / b);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return pile.pop().ok_or(ComputeError::EmptyStack);
 }
-
 #[cfg(test)]
-mod tests {
+mod tests { 
     use super::*;
     #[test]
     fn empty() {
